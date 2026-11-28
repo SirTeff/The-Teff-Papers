@@ -75,7 +75,7 @@ test("each visible paper has a distinct card asset independent of its reading ar
     await checkAsset(card);
     if (card.mobile) await checkAsset(card.mobile);
   }
-  assert.equal(cards.size, 25);
+  assert.equal(cards.size, 26);
   assert.equal(getPaperCardArtwork("why-personal-ai-needs-memory").src, "/artwork/m5-p/why-personal-ai-needs-memory-card.webp");
   assert.equal(getPaperCardArtwork("unknown-paper"), undefined);
 });

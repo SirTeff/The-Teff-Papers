@@ -65,7 +65,7 @@ test("the approved Answer manuscript is intact and follows the papers it explici
   const source = await readFile(new URL(`../src/content/papers/${slug}.md`, import.meta.url), "utf8");
   const digest = createHash("sha256").update(source.replace(/\r\n/g, "\n")).digest("hex");
   assert.equal(digest, "120cda821b861cf31054c4ad49c85b8367477946614b5d4d1eda1c4ec46e34b4");
-  assert.equal(papers.length, 25);
+  assert.equal(papers.length, 26);
   const frontier = getResearchJourneys(papers).find(({ id }) => id === "frontier");
   assert.equal(frontier.steps.at(-1).paper.slug, slug);
   assert.equal(frontier.steps.at(-1).notes.role, "Understanding");

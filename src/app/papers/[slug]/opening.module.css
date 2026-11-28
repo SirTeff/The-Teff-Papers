@@ -38,6 +38,18 @@
 .opening[data-collection="Systems Thinking"] h1 { font-family: Georgia, serif; font-weight: 600; }
 .opening[data-collection="The Future Is Personal"] h1,
 .opening[data-collection="Sunday Reflections"] h1 { font-style: italic; }
+.opening[data-paper="does-your-ai-know-who-you-are-or-who-you-have-been"] .scene [data-depth="base"] {
+  transform: none;
+}
+.opening[data-paper="does-your-ai-know-who-you-are-or-who-you-have-been"] .light {
+  background: linear-gradient(90deg, rgb(8 9 7 / 34%), transparent 39%),
+    linear-gradient(to top, var(--tp-black), transparent 5%);
+}
+@media (width > 55rem) {
+  .opening[data-paper="does-your-ai-know-who-you-are-or-who-you-have-been"] .frame { min-height: 50vw; }
+  .opening[data-paper="does-your-ai-know-who-you-are-or-who-you-have-been"] .copy { max-width: min(37%, 37rem); }
+  .opening[data-paper="does-your-ai-know-who-you-are-or-who-you-have-been"] h1 { font-size: clamp(2.6rem, 4.25vw, 5.5rem); }
+}
 .opening[data-room] .frame { align-self: end; min-height: 0; }
 .opening[data-room] .copy { max-width: min(34%, 36rem); }
 .opening[data-room] h1 { font-size: clamp(2.35rem, 3.8vw, 4.65rem); }
@@ -55,6 +67,7 @@
   .copy, .opening[data-room] .copy { max-width: 42rem; }
   .copy h1, .opening[data-room] h1 { font-size: clamp(2.35rem, 8vw, 3.85rem); }
   .opening[data-backdrop-tone="panorama"] img { object-position: 95% 50%; }
+  .opening[data-paper="does-your-ai-know-who-you-are-or-who-you-have-been"] img { object-position: right center; }
 }
 
 /* Long research decks need the full room depth before they can share its foreground. */
