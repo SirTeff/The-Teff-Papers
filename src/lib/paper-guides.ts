@@ -126,6 +126,12 @@ const guides: Readonly<Record<string, readonly GuidePoint[] | undefined>> = {
     ["control", "What users should be able to change", "selective, transparent and editable"],
     ["context", "When remembered instructions still need approval", "remembering a previous instruction does not prove"],
   ],
+  "does-your-ai-know-who-you-are-or-who-you-have-been": [
+    ["memory", "When accurate memory produces an outdated understanding", "remember you correctly and still understand you incorrectly"],
+    ["possibility", "How preference can narrow discovery", "Familiarity is not the problem"],
+    ["agreement", "What an assistant should carry forward", "Persistent memory raises the stakes"],
+    ["influence", "The decisions made before approval", "Filtering is not a failure of assistance"],
+  ],
 };
 
 export function getPaperGuide(slug: string): readonly GuidePoint[] {

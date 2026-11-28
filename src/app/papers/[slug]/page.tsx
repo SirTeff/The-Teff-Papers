@@ -8,6 +8,7 @@ import { MotionScope, MotionToggle } from "@/components/foundation/MotionScope";
 import { PublicMargin } from "@/components/margin/PublicMargin";
 import { PaperMeta } from "@/components/papers/PaperMeta";
 import { PaperGuide } from "@/components/papers/PaperGuide";
+import { PersonalIdentityInteraction } from "@/components/papers/PersonalIdentityInteraction";
 import { ReadingProgress } from "@/components/papers/ReadingProgress";
 import { RelatedPapers } from "@/components/papers/RelatedPapers";
 import { ResearchJourney } from "@/components/papers/ResearchJourney";
@@ -17,6 +18,7 @@ import { getFrontierMotion } from "@/lib/frontier-motion";
 import { getPaperGuide } from "@/lib/paper-guides";
 import { getAllPapers, getPaperBySlug, renderMarkdown } from "@/lib/papers";
 import { getPaperConnections, getResearchJourneys } from "@/lib/research";
+import { getInteractivePaperSegments } from "@/lib/interactive-papers";
 import styles from "../../editorial.module.css";
 
 import openingStyles from "./opening.module.css";
@@ -58,7 +60,11 @@ export default async function PaperPage({ params }: { params: Promise<{ slug: st
 
   const guide = getPaperGuide(slug);
   const anchored = new Set<string>();
-  const content = await renderMarkdown(paper.content, guide, anchored);
+  const interactiveSegments = getInteractivePaperSegments(slug, paper.content);
+  const content = interactiveSegments ? undefined : await renderMarkdown(paper.content, guide, anchored);
+  const renderedSegments = interactiveSegments && await Promise.all(interactiveSegments.map(async (segment) => (
+    segment.type === "markdown" ? await renderMarkdown(segment.content, guide, anchored) : undefined
+  )));
   const connections = getPaperConnections(slug, papers);
   const journeys = getResearchJourneys(papers).filter(({ steps }) => steps.some(({ paper }) => paper.slug === slug));
   const art = getPaperArtwork(paper.slug);
@@ -74,6 +80,7 @@ export default async function PaperPage({ params }: { params: Promise<{ slug: st
       data-motion-scene={hasMotion || undefined}
       data-backdrop-tone={panorama ? "panorama" : art?.backdropTone}
       data-collection={paper.category}
+      data-paper={paper.slug}
       data-room={Boolean(frontierMotion) || undefined}
     >
       {frontierMotion ? (
@@ -124,7 +131,13 @@ export default async function PaperPage({ params }: { params: Promise<{ slug: st
               {art && <p className={styles.credit}>{art.status === "provisional" ? "Provisional artwork by " : "Artwork by "}{art.credit}</p>}
             </aside>
           )}
-          <div id="paper-reading-surface" className={"prose " + styles.readingBody} dangerouslySetInnerHTML={{ __html: content }} />
+          <div id="paper-reading-surface" className={"prose " + styles.readingBody}>
+            {interactiveSegments ? interactiveSegments.map((segment, index) => (
+              segment.type === "markdown"
+                ? <div key={`markdown-${index}`} dangerouslySetInnerHTML={{ __html: renderedSegments?.[index] ?? "" }} />
+                : <PersonalIdentityInteraction key={segment.id} experience={segment.id} />
+            )) : <div dangerouslySetInnerHTML={{ __html: content ?? "" }} />}
+          </div>
         </div>
       </article>
       <div className={styles.frame + " " + styles.readingFooter}>
