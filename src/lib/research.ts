@@ -4,6 +4,9 @@ type Relationship = "continuation" | "companion" | "theme" | "context";
 type Edge = readonly [from: string, to: string, kind: Relationship, explanation: string];
 
 export const researchConnections: readonly Edge[] = [
+  ["the-frontier-may-exist-in-the-interaction", "when-intelligence-begins-to-shape-what-happens-next", "context", "The Frontier began by asking where useful intelligence appears. The closing reflection follows how the same interaction can change the direction of the work."],
+  ["what-decides-what-matters", "when-intelligence-begins-to-shape-what-happens-next", "theme", "When an assistant selects a possibility to investigate, it can influence which questions people eventually get to answer."],
+  ["sandbox-cant-hold-us-down", "when-intelligence-begins-to-shape-what-happens-next", "context", "The three evaluations help explain why finding a route to an objective does not give a system the authority to take it."],
   ["the-system-did-exactly-what-it-believed-success-required", "sandbox-cant-hold-us-down", "context", "The earlier evaluation essay supplies one of Sandbox’s cases and shows why the author revised the language of design into a question about interpreted success."],
   ["intelligence-depends-on-knowing-where-you-are", "sandbox-cant-hold-us-down", "continuation", "The earlier paper separates the instruction from the system’s reading of its environment. Sandbox extends that distinction across three evaluations and asks when apparent availability confers authority."],
   ["sandbox-cant-hold-us-down", "the-frontier-asks-to-slow-down-who-holds-the-brakes", "continuation", "The governance paper explicitly returns to the evaluation incidents. It widens the oversight question from individual systems and test boundaries to coordination between institutions."],

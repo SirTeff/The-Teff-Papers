@@ -126,6 +126,13 @@ const guides: Readonly<Record<string, readonly GuidePoint[] | undefined>> = {
     ["control", "What users should be able to change", "selective, transparent and editable"],
     ["context", "When remembered instructions still need approval", "remembering a previous instruction does not prove"],
   ],
+  "when-intelligence-begins-to-shape-what-happens-next": [
+    ["discovery", "Which possibilities get investigated?", "When the machine begins to influence discovery"],
+    ["exploration", "Where exploration meets authority", "The other side of intelligent exploration"],
+    ["oversight", "Who was authorised to make the decision?", "Think about what it would mean to say"],
+    ["collaboration", "The two checks that missed the message", "What you would miss if you read only the corrected report"],
+    ["pace", "Who decides how fast the frontier moves?", "Who decides how fast the frontier moves?"],
+  ],
   "does-your-ai-know-who-you-are-or-who-you-have-been": [
     ["memory", "When accurate memory produces an outdated understanding", "remember you correctly and still understand you incorrectly"],
     ["possibility", "How preference can narrow discovery", "Familiarity is not the problem"],
